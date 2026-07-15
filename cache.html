@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html manifest="cache.manifest">
+<head>
+    <meta charset="UTF-8">
+    <title>MATEOGAMER - تثبيت الكاش 9.xx</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #0e2a14 0%, #050d06 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            overflow: hidden;
+        }
+        .container {
+            margin-top: 15%;
+        }
+        h1 {
+            font-size: 32px;
+            color: #4caf50;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+        .progress-box {
+            width: 60%;
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #222;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            transition: width 0.3s ease;
+        }
+        .status-text {
+            font-size: 20px;
+            margin-top: 15px;
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MATEOGAMER PSFree Host</h1>
+        <p style="color: #888;">اكتشاف إصدار البرنامج الثابت</p>
+        
+        <div class="progress-box">
+            <div class="progress-bar">
+                <div class="progress-fill" id="bar"></div>
+            </div>
+            <div class="status-text" id="status">جاري بدء حفظ الملفات...</div>
+        </div>
+    </div>
+
+    <script>
+        // تتبع حالة الكاش وتحديث النسبة المئوية على الشاشة
+        var cache = window.applicationCache;
+        var bar = document.getElementById('bar');
+        var statusText = document.getElementById('status');
+
+        cache.addEventListener('downloading', function() {
+            statusText.innerText = "بدء تحميل ملفات التعديل...";
+        }, false);
+
+        cache.addEventListener('progress', function(e) {
+            var percent = Math.round((e.loaded / e.total) * 100);
+            bar.style.width = percent + '%';
+            statusText.innerText = "جاري حفظ الملفات: " + percent + "%";
+        }, false);
+
+        cache.addEventListener('cached', function() {
+            statusText.innerText = "تم حفظ الكاش بنجاح! أعد تشغيل المتصفح والدخول بدون إنترنت.";
+            setTimeout(function(){
+                window.location.href = "index.html";
+            }, 2000);
+        }, false);
+
+        cache.addEventListener('updateready', function() {
+            cache.swapCache();
+            statusText.innerText = "تم تحديث الكاش! جاري إعادة التحميل...";
+            setTimeout(function(){
+                window.location.reload();
+            }, 1500);
+        }, false);
+
+        cache.addEventListener('error', function() {
+            statusText.innerText = "حدث خطأ أثناء تحميل الكاش، تحقق من الشبكة.";
+        }, false);
+    </body>
+</html>

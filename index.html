@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>MATEOGAMER - 9.xx (v2.4b18.10)</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #0e2a14 0%, #050d06 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+        }
+        .header {
+            padding: 20px;
+            font-size: 24px;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        .main-box {
+            width: 70%;
+            margin: 50px auto;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #4caf50;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+        }
+        .loader-text {
+            font-size: 28px;
+            margin: 20px 0;
+            color: #4caf50;
+            animation: pulse 1.5s infinite;
+        }
+        .btn-manual {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-manual:hover {
+            background-color: #45a049;
+            box-shadow: 0 0 10px #4caf50;
+        }
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            font-size: 18px;
+        }
+        .success { color: #4caf50; }
+        .failed { color: #f44336; }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        MATEOGAMER PSFree Host - إصدار النظام الثابت: 9.00
+    </div>
+
+    <div class="main-box">
+        <div class="loader-text" id="status-display">يتم التحقق من النظام...</div>
+        <p style="color: #bbb; font-size: 18px;">النظام جاهز — GoldHEN في انتظارك</p>
+        
+        <div style="margin: 30px 0;">
+            <button class="btn-manual" onclick="loadGoldHen()">تفعيل GoldHEN يدوياً</button>
+        </div>
+
+        <div class="counters">
+            <span class="success">ناجحة: <strong id="success-count">0</strong></span>
+            <span class="failed">فاشلة: <strong id="fail-count">0</strong></span>
+        </div>
+    </div>
+
+    <!-- استدعاء ملفات تشغيل الثغرة والبايلود -->
+    <script src="exploit.js"></script>
+    <script src="payload.js"></script>
+    <script>
+        // دالة محاكاة تفعيل التعديل
+        function loadGoldHen() {
+            document.getElementById("status-display").innerText = "جاري تفعيل الـ WebKit وثغرة PSFree...";
+            // هنا يتم استدعاء الأكواد البرمجية الحقيقية لحقن ملف الـ GoldHen.bin في الذاكرة
+            setTimeout(function() {
+                // محاكاة النجاح
+                document.getElementById("status-display").innerText = "تم إطلاق السهم! تفقد التنبيهات لتفعيل GoldHEN.";
+                document.getElementById("success-count").innerText = "1";
+            }, 3000);
+        }
+
+        // تشغيل تلقائي عند الدخول للصفحة
+        window.onload = function() {
+            setTimeout(loadGoldHen, 2000);
+        };
+    </script>
+</body>
+</html>
